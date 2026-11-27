@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Alert</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b10;color:#00ff91;
+ font-family:monospace;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;
+}
+.panel{
+ width:100%;max-width:480px;border:1px solid #00ff91;
+ background:#10151d;padding:22px;border-radius:12px;
+ box-shadow:0 0 25px #00ff9133;
+}
+h2{color:#fff;text-align:center}
+#logs{height:300px;overflow:hidden;direction:ltr;text-align:left}
+.line{margin:13px 0;font-size:14px;animation:appear .3s}
+.warning{color:#ff5454}
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+button{
+ width:100%;padding:14px;background:#00a968;
+ color:white;border:0;border-radius:7px;font-size:17px;
+}
+#finish{display:none;text-align:center;color:white}
+</style>
+</head>
+<body>
+<div class="panel">
+<h2> SYSTEM DIAGNOSTIC </h2>
+<div id="logs"></div>
+<div id="finish">
+<h2>😂 ههههه مجرد مقلب!</h2>
+<p>هاتفك بخير. لم يحدث أي تغيير فيه.</p>
+<button onclick="location.reload()">إعادة التجربة</button>
+</div>
+</div>
+<script>
+const messages=[
+"INITIALIZING VISUAL SIMULATION...",
+"WARNING: System anomaly detected",
+"ERROR: Connection interrupted",
+"SCANNING... 12%",
+"SECURITY ALERT: Simulation running",
+"CHECKING SYSTEM STATUS...",
+"WARNING: Unusual activity displayed",
+"SCANNING... 68%",
+"ERROR: Visual test in progress",
+"FINAL SYSTEM CHECK...",
+"SIMULATION COMPLETE"
+];
+let i=0;
+const logs=document.getElementById("logs");
+function next(){
+ if(i<messages.length){
+  const p=document.createElement("div");
+  p.className="line "+(messages[i].includes("WARNING")||messages[i].includes("ERROR")?"warning":"");
+  p.textContent="> "+messages[i];
+  logs.appendChild(p);
+  i++;
+  setTimeout(next,850);
+ }else{
+  setTimeout(()=>{
+   logs.style.display="none";
+   document.getElementById("finish").style.display="block";
+  },1000);
+ }
+}
+next();
+</script>
+</body>
+</html>
